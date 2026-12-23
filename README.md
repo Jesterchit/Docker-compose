@@ -1,60 +1,74 @@
-# JS Fastify Blog
+# Docker Compose — Fastify Blog
 
-Учебный проект по Docker и автоматизации
-развёртывания приложения.
+Проект контейнеризации приложения [JS Fastify Blog](https://github.com/hexlet-components/js-fastify-blog) с использованием Docker, Docker Compose, PostgreSQL и Caddy.
 
 ## Требования
 
-- Docker Desktop
-- Docker Compose v2
+- Docker
+- Docker Compose
 - Git
-- Аккаунт Docker Hub
 
 ## Установка
 
-Перейти в проект:
-
-cd project
-
-Создать файл окружения:
-
+```bash
+git clone https://github.com/Jesterchit/Docker-compose.git
+cd Docker-compose
 cp .env.example .env
+```
 
-Загрузить исходное приложение:
+При необходимости отредактировать `.env`.
 
-git clone https://github.com/hexlet-components/js-fastify-blog.git app
+## Запуск приложения
 
-Удалить вложенный Git:
-
-rm -rf app/.git
-
-## Установка зависимостей
-
-docker compose run --rm app make setup
-
-## Запуск
-
-docker compose up --build
-
+```bash
 make dev
+```
 
-## Тестирование
+Приложение доступно:
+- http://localhost:8080
+- https://localhost
 
+## Запуск тестов
+
+```bash
 make ci
+```
 
-## Остановка
+## Сборка production-образа
 
-docker compose down
+```bash
+make build
+```
 
-Ctrl + c
+## Остановка контейнеров
 
-## Используемые технологии
+```bash
+make down
+```
 
-- Docker
-- Docker Compose
-- Node.js
-- Fastify
-- PostgreSQL
-- Caddy
-- GitHub Actions
-- Docker Hub
+## Docker Hub
+
+Образ: `jesterchit/hexlet-fastify-blog`
+
+Теги:
+- `latest`
+- Commit SHA
+
+## CI/CD
+
+GitHub Actions автоматически:
+1. Запускает тесты.
+2. Собирает production-образ.
+3. Публикует образ в Docker Hub.
+4. Сохраняет digest образа.
+
+## Структура проекта
+
+- `app/` — исходный код приложения.
+- `services/caddy/` — конфигурация Caddy.
+- `Dockerfile` — dev-образ.
+- `Dockerfile.production` — production-образ.
+- `docker-compose.yml` — тестовое окружение.
+- `docker-compose.override.yml` — локальная разработка.
+- `Makefile` — команды проекта.
+- `.github/workflows/` — CI/CD.
