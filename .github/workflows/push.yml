@@ -24,7 +24,7 @@ jobs:
           echo "DOCKERHUB_REPOSITORY=${{ vars.DOCKERHUB_REPOSITORY }}" >> .env
           echo "DATABASE_NAME=postgres" >> .env
           echo "DATABASE_USERNAME=postgres" >> .env
-          echo "DATABASE_PASSWORD=${{ secrets.DATABASE_PASSWORD }}" >> .env
+          echo "DATABASE_PASSWORD=postgres" >> .env
 
       - name: Run tests
         run: make ci
