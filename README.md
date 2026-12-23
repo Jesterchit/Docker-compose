@@ -12,10 +12,6 @@
 
 ## Установка
 
-Клонировать репозиторий:
-
-git clone <ссылка-на-твой-репозиторий>
-
 Перейти в проект:
 
 cd project
@@ -40,9 +36,7 @@ docker compose run --rm app make setup
 
 docker compose up --build
 
-Приложение доступно:
-
-https://localhost/0.0.0.0
+make dev
 
 ## Тестирование
 
@@ -51,6 +45,8 @@ make ci
 ## Остановка
 
 docker compose down
+
+Ctrl + c
 
 ## Используемые технологии
 
